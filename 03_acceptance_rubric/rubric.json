@@ -1,0 +1,110 @@
+{
+  "title": "房产中介 Visual Coding #00343 验收评分表",
+  "pass_rule": "所有判据均为 True",
+  "criteria": [
+    {
+      "id": "R01",
+      "description": "场景与题型正确：scenario_identity.json 声明房产中介、problem_id 为 #00343"
+    },
+    {
+      "id": "R02",
+      "description": "四部分目录（01_task_and_materials、02_reference_solution、03_acceptance_rubric、04_source_and_license）齐全"
+    },
+    {
+      "id": "R03",
+      "description": "参考成品 index.html 存在且不含任何外部 http(s) CDN 脚本或样式引用"
+    },
+    {
+      "id": "R04",
+      "description": "代码不依赖任何 API Key（源码中无 api_key/token 配置字段请求外部接口）"
+    },
+    {
+      "id": "R05",
+      "description": "输入素材 listings.json 含 24 套脱敏房源且字段完整，market_stats.json 含 6 个板块"
+    },
+    {
+      "id": "R06",
+      "description": "首页加载后默认渲染 24 张房源卡片，KPI 命中数显示 24"
+    },
+    {
+      "id": "R07",
+      "description": "搜索输入关键词（如板块名陆家嘴）后列表实时收敛且卡片数小于总数"
+    },
+    {
+      "id": "R08",
+      "description": "总价预算筛选（1500-2500万）命中结果全部落在该区间，KPI 同步更新"
+    },
+    {
+      "id": "R09",
+      "description": "板块多选筛选可叠加（如陆家嘴+前滩），结果只属于所选板块"
+    },
+    {
+      "id": "R10",
+      "description": "居室筛选（3室）生效，所有展示房源均为 3 室"
+    },
+    {
+      "id": "R11",
+      "description": "特色标签筛选（如江景房）生效，结果标签集合包含所选标签"
+    },
+    {
+      "id": "R12",
+      "description": "排序选择总价从低到高后，卡片价格严格非递减排列"
+    },
+    {
+      "id": "R13",
+      "description": "重置按钮可清空所有筛选并恢复 24 套房源"
+    },
+    {
+      "id": "R14",
+      "description": "筛选至无结果时展示空状态 #emptyState，点击一键重置恢复列表"
+    },
+    {
+      "id": "R15",
+      "description": "SVG 城市云图 #cityMap 含 24 个可点击房源点位，点击点位打开详情弹窗"
+    },
+    {
+      "id": "R16",
+      "description": "详情弹窗展示按揭精算器，调整贷款成数滑块后月供数字实时改变"
+    },
+    {
+      "id": "R17",
+      "description": "详情弹窗内近6月单价走势渲染为 SVG polyline 折线"
+    },
+    {
+      "id": "R18",
+      "description": "看房预约表单提交合法手机号与日期后显示预约成功提示"
+    },
+    {
+      "id": "R19",
+      "description": "收藏按钮点击后 #favCount 增加，且 localStorage 持久化刷新后仍保留"
+    },
+    {
+      "id": "R20",
+      "description": "勾选 2 套房源加入对比后打开对比弹窗，表格呈现两列房源对比数据"
+    },
+    {
+      "id": "R21",
+      "description": "板块行情洞察条支持切换均价/成交/库存三种指标并更新条形高度"
+    },
+    {
+      "id": "R22",
+      "description": "视图切换支持纯列表（隐藏地图）和纯云图（隐藏列表）"
+    },
+    {
+      "id": "R23",
+      "description": "1280x800 下视觉呈现深墨绿+米白+香槟金主题，主卡片与 KPI 均可见且无明显布局错位"
+    },
+    {
+      "id": "R24",
+      "description": "全流程核心交互中浏览器 console error 与 pageerror 均为 0"
+    },
+    {
+      "id": "R25",
+      "description": "仅看热门好房开关开启后展示的卡片均来自热门集合且数量减少"
+    },
+    {
+      "id": "R26",
+      "description": "evidence/ 下具备至少4张大于15KB的1280x800 PNG截图与 clean_verify.log"
+    }
+  ]
+}

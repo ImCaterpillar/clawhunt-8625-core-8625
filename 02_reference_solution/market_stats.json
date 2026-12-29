@@ -1,0 +1,82 @@
+{
+  "city": "沪上·浦江两岸示范样本（脱敏模拟数据）",
+  "months": [
+    "7月",
+    "8月",
+    "9月",
+    "10月",
+    "11月",
+    "12月"
+  ],
+  "district_stats": [
+    {
+      "name": "陆家嘴",
+      "avg_unit_price_wan": 14.8,
+      "monthly_deals": 18,
+      "mom_pct": -0.8,
+      "inventory": 95
+    },
+    {
+      "name": "前滩",
+      "avg_unit_price_wan": 12.6,
+      "monthly_deals": 25,
+      "mom_pct": 1.6,
+      "inventory": 126
+    },
+    {
+      "name": "徐汇滨江",
+      "avg_unit_price_wan": 13.4,
+      "monthly_deals": 32,
+      "mom_pct": 0.9,
+      "inventory": 157
+    },
+    {
+      "name": "联洋",
+      "avg_unit_price_wan": 11.2,
+      "monthly_deals": 39,
+      "mom_pct": 2.3,
+      "inventory": 188
+    },
+    {
+      "name": "古北",
+      "avg_unit_price_wan": 10.5,
+      "monthly_deals": 21,
+      "mom_pct": -0.4,
+      "inventory": 219
+    },
+    {
+      "name": "碧云",
+      "avg_unit_price_wan": 9.8,
+      "monthly_deals": 28,
+      "mom_pct": 1.2,
+      "inventory": 250
+    }
+  ],
+  "budget_bands": [
+    {
+      "label": "800万以下",
+      "min": 0,
+      "max": 800
+    },
+    {
+      "label": "800-1500万",
+      "min": 800,
+      "max": 1500
+    },
+    {
+      "label": "1500-2500万",
+      "min": 1500,
+      "max": 2500
+    },
+    {
+      "label": "2500万以上",
+      "min": 2500,
+      "max": 99999
+    }
+  ],
+  "calculator_defaults": {
+    "loan_ratio": 0.7,
+    "years": 30,
+    "rate": 3.3
+  }
+}

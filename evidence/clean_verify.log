@@ -1,0 +1,36 @@
+PASS 首页加载 24 套房源，01_overview.png (24 cards)
+PASS 预算+板块筛选，命中 2 套，02_filtered_map.png
+PASS 云图点位详情弹窗、精算与预约成功，03_detail_calc.png
+PASS 多房源横向对比弹窗，04_compare.png
+PASS 纯列表视图切换（list_only=True），05_list_view.png
+PASS 纯云图视图切换（map_only=True）
+BROWSER_ERRORS: 0 (console.error 与 pageerror 均为空)
+--- score_rubric.py ---
+R01: True
+R02: True
+R03: True
+R04: True
+R05: True
+R06: True
+R07: True
+R08: True
+R09: True
+R10: True
+R11: True
+R12: True
+R13: True
+R14: True
+R15: True
+R16: True
+R17: True
+R18: True
+R19: True
+R20: True
+R21: True
+R22: True
+R23: True
+R24: True
+R25: True
+R26: True
+TOTAL: 26/26
+SCORER_EXIT_CODE: 0

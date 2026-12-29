@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浦江汇 · 高端置业云图 | RiverHaus Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">RH</div>
+      <div>
+        <h1>浦江汇 · 高端置业云图</h1>
+        <p>RIVERHAUS PRO · 房产中介数智经纪工作台 #00343</p>
+      </div>
+    </div>
+    <nav class="top-actions">
+      <button id="favViewBtn" class="nav-btn" type="button">★ 我的收藏 <span id="favCount" class="badge">0</span></button>
+      <button id="openCompareBtn" class="nav-btn accent" type="button">⇄ 房源对比 <span id="compareCount" class="badge">0/3</span></button>
+      <button id="resetAllBtn" class="nav-btn ghost" type="button">重置筛选</button>
+    </nav>
+  </header>
+
+  <section class="hero-kpis" aria-label="核心市场指标">
+    <div class="kpi-card">
+      <span class="kpi-label">当前命中房源</span>
+      <strong id="kpiCount" class="kpi-value">24</strong>
+      <span class="kpi-sub">套精选挂牌 · 6 大核心板块</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">平均总价</span>
+      <strong id="kpiAvgPrice" class="kpi-value">--</strong>
+      <span class="kpi-sub">万元 / 套（动态随筛选更新）</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">平均单价</span>
+      <strong id="kpiAvgUnit" class="kpi-value">--</strong>
+      <span class="kpi-sub">万元 / ㎡</span>
+    </div>
+    <div class="kpi-card insight-card">
+      <div class="insight-head">
+        <span class="kpi-label">板块行情洞察</span>
+        <div class="seg-mini" role="group" aria-label="行情指标切换">
+          <button class="seg-btn active" data-metric="avg_unit_price_wan" type="button">均价</button>
+          <button class="seg-btn" data-metric="monthly_deals" type="button">成交</button>
+          <button class="seg-btn" data-metric="inventory" type="button">库存</button>
+        </div>
+      </div>
+      <div id="marketBars" class="market-bars"></div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <aside class="filter-panel" aria-label="房源筛选">
+      <div class="panel-title"><h2>精准选房</h2><span id="activeFilterCount">0 项条件</span></div>
+      <label class="field-label" for="searchInput">关键词搜索</label>
+      <input id="searchInput" class="text-input" type="search" placeholder="小区 / 板块 / 标签 / 编号" />
+
+      <span class="field-label">总价预算（万元）</span>
+      <div id="budgetPills" class="chip-group">
+        <button class="chip active" data-budget="all" type="button">不限</button>
+        <button class="chip" data-budget="0-800" type="button">800以下</button>
+        <button class="chip" data-budget="800-1500" type="button">800-1500</button>
+        <button class="chip" data-budget="1500-2500" type="button">1500-2500</button>
+        <button class="chip" data-budget="2500-" type="button">2500+</button>
+      </div>
+
+      <span class="field-label">核心板块</span>
+      <div id="districtPills" class="chip-group"></div>
+
+      <span class="field-label">居室户型</span>
+      <div id="roomPills" class="chip-group">
+        <button class="chip active" data-rooms="all" type="button">不限</button>
+        <button class="chip" data-rooms="1" type="button">1室</button>
+        <button class="chip" data-rooms="2" type="button">2室</button>
+        <button class="chip" data-rooms="3" type="button">3室</button>
+        <button class="chip" data-rooms="4" type="button">4室</button>
+      </div>
+
+      <span class="field-label">特色标签（可多选）</span>
+      <div id="tagPills" class="chip-group tags"></div>
+
+      <label class="field-label" for="sortSelect">排序方式</label>
+      <select id="sortSelect" class="select-input">
+        <option value="default">默认推荐（热度优先）</option>
+        <option value="price_asc">总价从低到高</option>
+        <option value="price_desc">总价从高到低</option>
+        <option value="unit_asc">单价从低到高</option>
+        <option value="area_desc">面积从大到小</option>
+        <option value="commute_asc">通勤时间最短</option>
+      </select>
+      <label class="check-row"><input id="onlyHot" type="checkbox" /> 仅看热门好房</label>
+    </aside>
+
+    <section class="center-stage">
+      <div class="view-switch-bar">
+        <div class="seg-group">
+          <button id="splitViewBtn" class="seg-tab active" type="button">云图 + 列表</button>
+          <button id="listViewBtn" class="seg-tab" type="button">纯列表</button>
+          <button id="mapViewBtn" class="seg-tab" type="button">纯云图</button>
+        </div>
+        <div class="result-meta" id="resultMeta">实时同步房源库</div>
+      </div>
+
+      <div id="mapPane" class="map-pane">
+        <svg id="cityMap" viewBox="0 0 920 760" role="img" aria-label="浦江两岸板块交互云图"></svg>
+        <div class="map-legend"><span class="dot gold"></span>当前筛选 <span class="dot muted"></span>未命中 <span class="dot ring"></span>已收藏</div>
+      </div>
+
+      <div id="listPane" class="listing-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <h3>未找到符合条件的房源</h3>
+        <p>请尝试放宽预算区间或减少特色标签。</p>
+        <button id="emptyResetBtn" class="primary-btn" type="button">清空全部筛选</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="detailModal" class="modal-backdrop" hidden>
+    <div class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" data-close="detailModal" type="button" aria-label="关闭">×</button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <div id="compareModal" class="modal-backdrop" hidden>
+    <div class="modal compare-modal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+      <button class="modal-close" data-close="compareModal" type="button" aria-label="关闭">×</button>
+      <h2 id="compareTitle">多房源横向对比</h2>
+      <div id="compareBody" class="compare-scroll"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

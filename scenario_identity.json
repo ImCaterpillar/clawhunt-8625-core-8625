@@ -1,0 +1,20 @@
+{
+  "problem_id": "#00343",
+  "order_id": 8625,
+  "scenario": "房产中介",
+  "scenario_type": "Visual Coding 网站开发",
+  "difficulty": "困难",
+  "product_name": "浦江汇 · 高端置业云图 (RiverHaus Pro)",
+  "theme_color": "#0c1b18 / #fbf9f4 / #c9a15b",
+  "unique_layout_signature": "深墨绿顶栏 + 四联 KPI（含可切换板块行情条）+ 左侧筛选栏 + 中央 SVG 城市云图与房源卡片网格",
+  "data_scope": "沪上 6 个脱敏板块 / 24 套模拟挂牌房源",
+  "unique_code": "RH-PRO-00343-B1-8625",
+  "signature_features": [
+    "SVG 板块云图与筛选实时联动",
+    "板块行情三指标切换条",
+    "按揭等额本息精算器",
+    "近6月单价 SVG 走势图",
+    "三房源横向对比表",
+    "收藏本地持久化 + 看房预约表单"
+  ]
+}
